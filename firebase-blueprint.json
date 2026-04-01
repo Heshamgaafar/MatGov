@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "Material": {
+      "title": "Material Master",
+      "description": "Master data for materials used in industrial operations.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "code": { "type": "string", "description": "Unique material code" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "unit": { "type": "string" },
+        "basePrice": { "type": "number" },
+        "status": { "type": "string", "enum": ["Active", "Inactive", "Draft"] },
+        "factoryId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "name", "categoryId", "unit"]
+    },
+    "MaterialRequest": {
+      "title": "Material Request",
+      "description": "Transactional data for material creation/update requests.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string", "enum": ["New", "Update", "Delete"] },
+        "materialData": { "type": "object", "description": "The proposed material data" },
+        "status": { "type": "string", "enum": ["Draft", "Submitted", "Technical Review", "Financial Review", "Factory Approval", "Approved", "Rejected", "Closed"] },
+        "currentStep": { "type": "string" },
+        "requesterId": { "type": "string" },
+        "factoryId": { "type": "string" },
+        "cost": { "type": "number" },
+        "riskScore": { "type": "number" },
+        "predictedDelay": { "type": "number", "description": "Predicted delay in days" },
+        "history": { "type": "array", "items": { "type": "object" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "materialData", "status", "requesterId", "factoryId"]
+    },
+    "User": {
+      "title": "User Profile",
+      "description": "User roles and factory assignments.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "email": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string", "enum": ["Requestor", "Technical", "Finance", "Operations", "Management"] },
+        "factoryId": { "type": "string" }
+      },
+      "required": ["email", "role"]
+    },
+    "Factory": {
+      "title": "Factory",
+      "description": "Factory reference data.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "location": { "type": "string" }
+      },
+      "required": ["name"]
+    },
+    "Category": {
+      "title": "Material Category",
+      "description": "Material classification reference data.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["name"]
+    }
+  },
+  "firestore": {
+    "/materials": { "schema": "Material", "description": "Master list of approved materials" },
+    "/requests": { "schema": "MaterialRequest", "description": "Workflow requests for materials" },
+    "/users": { "schema": "User", "description": "User profiles and roles" },
+    "/factories": { "schema": "Factory", "description": "List of factories" },
+    "/categories": { "schema": "Category", "description": "Material categories" }
+  }
+}
